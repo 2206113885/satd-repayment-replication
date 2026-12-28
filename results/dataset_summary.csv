@@ -1,0 +1,3 @@
+language,train_targets,train_repos,dev_targets,dev_repos,test_targets,test_repos,test_easy_targets,test_hard_targets,total_targets,total_repos
+Python,50075,6135,2902,367,5745,717,2490,3255,58722,7219
+Java,83211,4406,5123,258,9013,517,4384,4629,97347,5181

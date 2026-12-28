@@ -1,0 +1,10 @@
+model,language,edit_scope_alignment_pct,candidate_validity_structure_pct,target_grounding_pct,historical_alignment_pct
+Gemma,Python,61.2536,27.8379,3.2515,7.657
+Gemma,Java,56.8561,31.7692,7.31,4.0648
+Qwen,Python,64.4816,24.8457,3.7121,6.9606
+Qwen,Java,64.0078,26.2599,7.0615,2.6708
+Mellum,Python,62.7649,27.1389,2.6707,7.4255
+Mellum,Java,66.4102,24.9894,5.6576,2.9428
+DeepSeek,Python,75.6743,14.2523,2.7816,7.2919
+DeepSeek,Java,81.8969,11.9549,3.7325,2.4158
+Mean,All,66.6682,23.631,4.5222,5.1787

@@ -1,0 +1,148 @@
+# Experiment Manifest
+# Paper: On the Effectiveness of Retrieval-Augmented Self-Admitted Technical Debt Repayment
+# Authors: Yizheng He, Longlong Yu, Jidong Ge (Nanjing University), and Liguo Huang (Southern Methodist University)
+
+paper:
+  title: "On the Effectiveness of Retrieval-Augmented Self-Admitted Technical Debt Repayment"
+  authors:
+    - "Yizheng He"
+    - "Longlong Yu"
+    - "Jidong Ge"
+    - "Liguo Huang"
+  affiliations:
+    - "State Key Laboratory for Novel Software Technology, Nanjing University, Nanjing, China"
+    - "Department of Computer Science, Southern Methodist University, Dallas, TX, USA"
+
+dataset:
+  source: "Sheikhaei et al. (ACM TOSEM 2026), repository-disjoint splits"
+  languages:
+    Python:
+      train_targets: 50075
+      train_repositories: 6135
+      dev_targets: 2902
+      dev_repositories: 367
+      test_targets: 5745
+      test_repositories: 717
+      test_easy_targets: 2490
+      test_hard_targets: 3255
+    Java:
+      train_targets: 83211
+      train_repositories: 4406
+      dev_targets: 5123
+      dev_repositories: 258
+      test_targets: 9013
+      test_repositories: 517
+      test_easy_targets: 4384
+      test_hard_targets: 4629
+  total_targets: 156069
+  total_test_targets: 14758
+  difficulty_rule:
+    Easy: "inserted_lines <= 2 in developer reference diff"
+    Hard: "inserted_lines >= 3 in developer reference diff"
+
+models:
+  Gemma:
+    snapshot_id: "google/gemma-2-9b-it"
+    architecture: "Dense 9B"
+    serving: "Local vLLM (BF16), single NVIDIA A100 (40 GB) GPU"
+  Qwen:
+    snapshot_id: "Qwen/Qwen3.5-9B"
+    architecture: "Dense 9B (explicit thinking mode disabled)"
+    serving: "Local vLLM (BF16), single NVIDIA A100 (40 GB) GPU"
+  Mellum:
+    snapshot_id: "JetBrains/Mellum2.1-12B-A2.5B-Instruct"
+    architecture: "Sparse MoE (12B total / 2.5B active)"
+    serving: "Local vLLM (BF16), single NVIDIA A100 (40 GB) GPU"
+  DeepSeek:
+    snapshot_id: "DeepSeek-V4.1-Flash-1017"
+    architecture: "Hosted frontier-tier general-purpose LLM (thinking mode disabled)"
+    serving: "Hosted API"
+
+decoding:
+  context_window_tokens: 8192
+  max_input_tokens: 6144
+  max_output_tokens: 2048
+  greedy:
+    temperature: 0.0
+  stochastic_pool:
+    pool_size: 3
+    slots: ["greedy (T=0.0)", "sample1 (T=0.4, top_p=0.95)", "sample2 (T=0.4, top_p=0.95)"]
+    deterministic_per_target_seeds: true
+
+retrieval:
+  case_store: "Same-language Train split (strictly cross-repository at inference)"
+  max_cases_k: 3
+  truncation_rule: "Reduce k when 3 cases exceed 6,144 input tokens; matched k across templates"
+  views:
+    comment: "SATD comment text only"
+    code: "Original method body with comments, Python docstrings, and Java Javadocs stripped"
+    combined: "SATD comment concatenated with stripped method body"
+  rankers:
+    BM25:
+      algorithm: "BM25Okapi"
+      k1: 1.5
+      b: 0.75
+      epsilon: 0.25
+    Dense:
+      encoder: "jinaai/jina-embeddings-v2-base-code"
+      revision: "516f4baf13dec4c49004404237a579a0f1241c03"
+      similarity: "Cosine (FAISS IndexFlatIP over L2-normalized embeddings)"
+    Hybrid:
+      fusion: "Reciprocal Rank Fusion (RRF)"
+      rrf_c: 60
+      candidate_depth: 50
+  non_retrieval_baselines: ["Zero-shot", "Static", "Random"]
+  exact_match_gate:
+    rule: "Invoke BM25/comment iff target SATD comment matches a Train comment verbatim after lowercasing and whitespace normalization; omit history otherwise"
+    parameters: 0
+    python_trigger_rate_pct: 3.255
+    java_trigger_rate_pct: 21.047
+
+static_candidate_selection:
+  step1_validity:
+    python: "Balanced code fences, def header with non-comment body, ast.parse function node"
+    java: "Synthetic class wrapper checked via javac lexer and parse-only frontend"
+  step2_non_comment_filter:
+    rule: "Retain valid candidates with >= 1 non-comment directed token edit atom; fallback to Step 1 valid pool, then greedy"
+  step3_pointwise_ranker:
+    estimator: "sklearn.ensemble.HistGradientBoostingRegressor"
+    fit_targets_per_panel: 1536
+    fit_candidates_per_panel: 4608
+    fit_pool_source: "Same-language Train targets under BM25/comment + CoT (cross-repository)"
+    target_objective: "validity_gated_lemod_f1 (0.0 for invalid candidates)"
+    features_with_history: 33
+    features_without_history: 30
+    hyperparameters:
+      learning_rate: 0.05
+      max_iter: 80
+      max_leaf_nodes: 7
+      min_samples_leaf: 10
+      l2_regularization: 1.0
+      early_stopping: false
+      random_state: 20261123
+    tie_break_order: ["greedy", "sample1", "sample2"]
+  consensus_selector:
+    rule: "Highest mean pairwise Jaccard overlap over directed token edit sets (retaining comment edits) across Step 1 valid pool; ties broken by greedy < sample1 < sample2"
+
+evaluation_and_statistics:
+  primary_metrics: ["EM (%)", "LEMOD-Precision", "LEMOD-Recall", "LEMOD-F1"]
+  secondary_metrics: ["BLEU-diff", "CrystalBLEU-diff"]
+  bootstrap:
+    method: "Repository-clustered paired bootstrap resampling"
+    draws_B: 3000
+    seed: 20261123
+    ci_level: 0.95
+    multiple_testing: "Holm-Bonferroni"
+    alpha: 0.05
+  human_evaluation:
+    tracks: 2
+    pairs_per_track: 64
+    total_pairs: 128
+    calibration_pilot_pairs: 16
+    reference_alignment_passes_em0: 49
+    excluded_evaluator_error_targets: 30
+    eligible_population_target_pairs: 58912
+    tests:
+      pairwise_preference: "Exact two-sided binomial sign test"
+      binary_quality_rates: "Exact McNemar test"
+      inter_rater_agreement: ["Cohen's kappa (nominal)", "Linear-weighted kappa (ordinal, decided pairs)"]

@@ -1,0 +1,9 @@
+model,language,n_targets,cot_mean_edit_atoms,eb_mean_edit_atoms,delta_edit_atoms,cot_comment_only_pct,eb_comment_only_pct,delta_comment_only_pp,cot_invalid_pct,eb_invalid_pct,eb_numbered_plan_pct,eb_explicit_case_rejection_pct,omission_phrase_cot_pct,omission_phrase_eb_pct,omission_proxy_cot_pct,omission_proxy_eb_pct,truncation_2048_cot_pct,truncation_2048_eb_pct
+Gemma,Python,5745,81.047,33.2014,-47.8456,1.3403,4.1601,2.8198,3.8816,1.9843,99.97,61.57,7.87,0.63,17.96,3.4,0.01,0.01
+Gemma,Java,9013,68.256,26.3623,-41.8937,1.4646,4.9595,3.495,2.6184,0.2996,99.55,51.07,7.47,0.58,24.99,6.0,0.0,0.0
+Qwen,Python,5745,49.015,40.91,-8.105,2.054,1.671,-0.3829,1.8799,1.6536,99.98,40.17,NA,NA,NA,NA,3.8,0.74
+Qwen,Java,9013,37.4367,30.9096,-6.5271,2.2856,1.5533,-0.7323,0.6879,0.122,99.98,42.14,NA,NA,NA,NA,3.54,0.71
+Mellum,Python,5745,35.0961,37.8606,2.7645,11.7668,6.0923,-5.6745,1.9843,1.9147,11.91,9.14,NA,NA,NA,NA,1.54,0.04
+Mellum,Java,9013,26.8549,28.3144,1.4596,11.0285,5.0594,-5.9692,0.4438,0.3772,14.81,9.87,NA,NA,NA,NA,0.9,0.01
+DeepSeek,Python,5745,50.6097,36.526,-14.0837,1.8277,2.6632,0.8355,2.0191,2.0017,95.86,83.86,NA,NA,NA,NA,NA,NA
+DeepSeek,Java,9013,46.1119,30.0818,-16.0302,2.2634,3.7058,1.4424,0.3218,0.0888,97.68,83.93,NA,NA,NA,NA,NA,NA

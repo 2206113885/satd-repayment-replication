@@ -1,0 +1,24 @@
+# Evidence-Bound Planning (EB) Prompt Template (RQ3–RQ5; Listing 2)
+# Prepended with shared_history_wrapper.txt whenever historical cases (k <= 3) are supplied.
+# Replace <Language> with "Python" or "Java".
+#
+# When NO historical cases are supplied (None / non-triggered Gated targets), Clause 2
+# ("Historical applicability") is replaced by:
+#   2. Target evidence: use only the target SATD comment and visible Before. Do not cite or infer from historical examples because none is supplied.
+
+How to update the following code to resolve the SATD?
+
+### Code:
+<target_method>
+
+### SATD comment:
+<target_comment>
+
+### Consider the following questions in your answer:
+Plan the repayment in four short parts:
+1. Obligation: identify the change requested by the target SATD comment, citing the comment or a visible fact in the target Before. Mark unknown external constraints as unknown.
+2. Historical applicability: select potentially useful changes from the actual Before-to-After examples, cite their existing example numbers, and explain how they map to target variables, receivers, calls, conditions, or returns. Explicitly reject inapplicable changes. If none of the examples is applicable, proceed without reusing any example.
+3. Coordinated edits: identify changes that must go together, such as definitions and uses, normal and exceptional branches, return paths, and state updates. Anchor each edit to an existing symbol or short source quote, and explain why it is needed. Anchor new statements to adjacent statements or a method-level location.
+4. Preservation: state the unrelated behaviors and interfaces to retain. Permit substantial changes when required; minimizing edited lines is not a goal.
+
+Write a short plan of about 150 English words outside code blocks, then exactly one final <Language> fenced code block containing the complete updated method. Do not use fenced code in the plan or add plan comments to the final code. The plan is guidance, not verification: do not claim tests were run or a root cause was proven. Historical semantic explanations are your inferences, not the original developer's reasoning.

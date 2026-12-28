@@ -1,0 +1,35 @@
+track,comparison,group_type,subset,eligible_total,raw_differing_total,raw_differing_rate,norm_differing_total,norm_differing_rate
+Track1_EB_Learned_vs_CoT_Greedy,EB + Learned vs. CoT + Greedy,Overall,All,58912,50783,0.862015,50380,0.855174
+Track1_EB_Learned_vs_CoT_Greedy,EB + Learned vs. CoT + Greedy,Difficulty,Easy,27396,21597,0.788327,21325,0.778398
+Track1_EB_Learned_vs_CoT_Greedy,EB + Learned vs. CoT + Greedy,Difficulty,Hard,31516,29186,0.926069,29055,0.921913
+Track1_EB_Learned_vs_CoT_Greedy,EB + Learned vs. CoT + Greedy,Language,Python,22924,19491,0.850244,19316,0.84261
+Track1_EB_Learned_vs_CoT_Greedy,EB + Learned vs. CoT + Greedy,Language,Java,35988,31292,0.869512,31064,0.863177
+Track1_EB_Learned_vs_CoT_Greedy,EB + Learned vs. CoT + Greedy,Model,Gemma,14728,14058,0.954508,13859,0.940997
+Track1_EB_Learned_vs_CoT_Greedy,EB + Learned vs. CoT + Greedy,Model,DeepSeek,14728,11604,0.787887,11550,0.784221
+Track1_EB_Learned_vs_CoT_Greedy,EB + Learned vs. CoT + Greedy,Model,Qwen,14728,13264,0.900598,13203,0.896456
+Track1_EB_Learned_vs_CoT_Greedy,EB + Learned vs. CoT + Greedy,Model,Mellum,14728,11857,0.805065,11768,0.799022
+Track1_EB_Learned_vs_CoT_Greedy,EB + Learned vs. CoT + Greedy,Panel,Gemma Python,5731,5422,0.946083,5324,0.928983
+Track1_EB_Learned_vs_CoT_Greedy,EB + Learned vs. CoT + Greedy,Panel,Gemma Java,8997,8636,0.959876,8535,0.94865
+Track1_EB_Learned_vs_CoT_Greedy,EB + Learned vs. CoT + Greedy,Panel,DeepSeek Python,5731,4371,0.762694,4356,0.760077
+Track1_EB_Learned_vs_CoT_Greedy,EB + Learned vs. CoT + Greedy,Panel,DeepSeek Java,8997,7233,0.803935,7194,0.7996
+Track1_EB_Learned_vs_CoT_Greedy,EB + Learned vs. CoT + Greedy,Panel,Qwen Python,5731,5077,0.885884,5046,0.880475
+Track1_EB_Learned_vs_CoT_Greedy,EB + Learned vs. CoT + Greedy,Panel,Qwen Java,8997,8187,0.90997,8157,0.906636
+Track1_EB_Learned_vs_CoT_Greedy,EB + Learned vs. CoT + Greedy,Panel,Mellum Python,5731,4621,0.806317,4590,0.800907
+Track1_EB_Learned_vs_CoT_Greedy,EB + Learned vs. CoT + Greedy,Panel,Mellum Java,8997,7236,0.804268,7178,0.797821
+Track2_EB_Learned_vs_EB_Consensus,EB + Learned vs. EB + Consensus,Overall,All,58912,23522,0.399273,23516,0.399172
+Track2_EB_Learned_vs_EB_Consensus,EB + Learned vs. EB + Consensus,Difficulty,Easy,27396,9110,0.33253,9107,0.332421
+Track2_EB_Learned_vs_EB_Consensus,EB + Learned vs. EB + Consensus,Difficulty,Hard,31516,14412,0.457292,14409,0.457196
+Track2_EB_Learned_vs_EB_Consensus,EB + Learned vs. EB + Consensus,Language,Python,22924,9185,0.400672,9180,0.400454
+Track2_EB_Learned_vs_EB_Consensus,EB + Learned vs. EB + Consensus,Language,Java,35988,14337,0.398383,14336,0.398355
+Track2_EB_Learned_vs_EB_Consensus,EB + Learned vs. EB + Consensus,Model,Gemma,14728,6206,0.421374,6203,0.421171
+Track2_EB_Learned_vs_EB_Consensus,EB + Learned vs. EB + Consensus,Model,DeepSeek,14728,5423,0.36821,5423,0.36821
+Track2_EB_Learned_vs_EB_Consensus,EB + Learned vs. EB + Consensus,Model,Qwen,14728,6080,0.412819,6078,0.412683
+Track2_EB_Learned_vs_EB_Consensus,EB + Learned vs. EB + Consensus,Model,Mellum,14728,5813,0.39469,5812,0.394622
+Track2_EB_Learned_vs_EB_Consensus,EB + Learned vs. EB + Consensus,Panel,Gemma Python,5731,2461,0.429419,2459,0.42907
+Track2_EB_Learned_vs_EB_Consensus,EB + Learned vs. EB + Consensus,Panel,Gemma Java,8997,3745,0.41625,3744,0.416139
+Track2_EB_Learned_vs_EB_Consensus,EB + Learned vs. EB + Consensus,Panel,DeepSeek Python,5731,2025,0.353341,2025,0.353341
+Track2_EB_Learned_vs_EB_Consensus,EB + Learned vs. EB + Consensus,Panel,DeepSeek Java,8997,3398,0.377681,3398,0.377681
+Track2_EB_Learned_vs_EB_Consensus,EB + Learned vs. EB + Consensus,Panel,Qwen Python,5731,2389,0.416856,2387,0.416507
+Track2_EB_Learned_vs_EB_Consensus,EB + Learned vs. EB + Consensus,Panel,Qwen Java,8997,3691,0.410248,3691,0.410248
+Track2_EB_Learned_vs_EB_Consensus,EB + Learned vs. EB + Consensus,Panel,Mellum Python,5731,2310,0.403071,2309,0.402897
+Track2_EB_Learned_vs_EB_Consensus,EB + Learned vs. EB + Consensus,Panel,Mellum Java,8997,3503,0.389352,3503,0.389352

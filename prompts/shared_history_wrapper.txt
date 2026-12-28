@@ -1,0 +1,19 @@
+# Shared Historical Examples Block (Omitted in Zero-shot / None)
+# Note: <BOUNDARY_HASH> is the first 20 hex characters of SHA-256 over the concatenated
+# target text and retrieved cases (extended with "_" if already present in the text).
+
+The following are historical SATD repayment examples. Use them as examples when updating the target code.
+
+<<<BEGIN_SATD_HISTORY_BOUNDARY_<BOUNDARY_HASH>>>>
+
+Historical example 1
+SATD comment:
+<historical_comment_1>
+Code before repayment:
+<historical_method_before_1>
+Code after repayment:
+<historical_method_after_1>
+
+... (repeated through Historical example k, with k <= 3) ...
+
+<<<END_SATD_HISTORY_BOUNDARY_<BOUNDARY_HASH>>>>

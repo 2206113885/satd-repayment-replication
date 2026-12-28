@@ -1,0 +1,12 @@
+# NoExplain Prompt Template (RQ1–RQ2; adopted from Sheikhaei et al., TOSEM 2026)
+# Prepended with shared_history_wrapper.txt whenever historical cases (k <= 3) are supplied.
+
+How to update the following code to resolve the SATD? No need to explain. Just provide the updated code.
+
+### Code:
+<target_method>
+
+### SATD comment:
+<target_comment>
+
+### Updated code after SATD repayment:

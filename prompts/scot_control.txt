@@ -1,0 +1,15 @@
+# SCoT-Style Prompt Structure Control (RQ4, Qwen Python; adapted from Li et al., TOSEM 2025)
+# Prepended with shared_history_wrapper.txt under fixed BM25/comment retrieval (k <= 3).
+
+How to update the following code to resolve the SATD?
+
+### Code:
+<target_method>
+
+### SATD comment:
+<target_comment>
+
+### Consider the following questions in your answer:
+Plan the repayment using a structured outline. State the relevant inputs and outputs. Describe the execution sequence, necessary conditional branches and their outcomes, and necessary loops and their stopping conditions. If a branch or loop is unnecessary, say so rather than inventing one.
+
+Write a short plan of about 150 English words outside code blocks, then exactly one final Python fenced code block containing the complete updated method. Do not use fenced code in the plan or add plan comments to the final code. The plan is guidance, not verification: do not claim tests were run or a root cause was proven. Historical semantic explanations are your inferences, not the original developer's reasoning.

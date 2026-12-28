@@ -1,0 +1,14 @@
+# Chain-of-Thought (CoT) Prompt Template (RQ1–RQ5; CoT1 in Sheikhaei et al., TOSEM 2026)
+# Prepended with shared_history_wrapper.txt whenever historical cases (k <= 3) are supplied.
+
+How to update the following code to resolve the SATD?
+
+### Code:
+<target_method>
+
+### SATD comment:
+<target_comment>
+
+### Consider the following questions in your answer:
+Shortly explain how to resolve the SATD.
+Provide the updated code.
